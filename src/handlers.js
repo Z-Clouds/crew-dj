@@ -126,6 +126,17 @@ async function handleCommand(client, interaction) {
     return interaction.reply(lines.join("\n") || "Queue is empty.");
   }
 
+  // ---------- /volume (1-10 knob; each step = 10% under the hood) ----------
+  if (cmd === "volume") {
+    const level = interaction.options.getInteger("level");
+    if (level === null)
+      return interaction.reply(`🔊 Volume is at **${Math.round(player.volume / 10)}/10**.`);
+    const err = requireVoice(interaction, player);
+    if (err) return interaction.reply({ content: err, ephemeral: true });
+    await player.setVolume(level * 10);
+    return interaction.reply(`🔊 Volume set to **${level}/10** ${level >= 9 ? "— full send 🔥" : ""}`);
+  }
+
   // ---------- /nowplaying ----------
   if (cmd === "nowplaying") {
     const c = player.queue.current;

@@ -29,6 +29,12 @@ const definitions = [
     .setDescription("Show the queue with vote scores"),
 
   new SlashCommandBuilder()
+    .setName("volume")
+    .setDescription("Set the volume 1-10, or leave empty to check current")
+    .addIntegerOption(o =>
+      o.setName("level").setDescription("1 = whisper, 10 = full send").setMinValue(1).setMaxValue(10)),
+
+  new SlashCommandBuilder()
     .setName("nowplaying")
     .setDescription("What's playing right now"),
 
