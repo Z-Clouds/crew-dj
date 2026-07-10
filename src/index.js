@@ -9,6 +9,7 @@ const { LavalinkManager } = require("lavalink-client");
 const { registerCommands } = require("./commands");
 const { handleCommand } = require("./handlers");
 const { resetSkipVotes } = require("./votes");
+const { autoPlayFunction } = require("./autoplay");
 
 for (const key of ["DISCORD_TOKEN", "CLIENT_ID", "LAVALINK_PASSWORD"]) {
   if (!process.env[key]) { console.error(`Missing ${key} in .env — see .env.example`); process.exit(1); }
@@ -30,7 +31,10 @@ client.lavalink = new LavalinkManager({
   client: { id: process.env.CLIENT_ID, username: "CrewDJ" },
   playerOptions: {
     defaultSearchPlatform: process.env.SEARCH_PLATFORM || "ytsearch",
-    onEmptyQueue: { destroyAfterMs: 5 * 60 * 1000 }, // leave VC after 5 idle minutes
+    onEmptyQueue: {
+      destroyAfterMs: 5 * 60 * 1000, // leave VC after 5 idle minutes
+      autoPlayFunction,              // Spotify-style: queue related songs when dry
+    },
   },
 });
 

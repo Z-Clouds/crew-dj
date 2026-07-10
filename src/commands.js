@@ -38,6 +38,10 @@ const definitions = [
     .setName("nowplaying")
     .setDescription("What's playing right now"),
 
+  new SlashCommandBuilder()
+    .setName("autoplay")
+    .setDescription("Toggle Spotify-style autoplay when the queue runs dry"),
+
   new SlashCommandBuilder().setName("pause").setDescription("Pause playback"),
   new SlashCommandBuilder().setName("resume").setDescription("Resume playback"),
   new SlashCommandBuilder().setName("stop").setDescription("Stop, clear the queue, and leave"),

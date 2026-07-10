@@ -145,6 +145,15 @@ async function handleCommand(client, interaction) {
       `▶️ **${c.info.title}** by **${c.info.author}** \`${fmtDuration(player.position)} / ${fmtDuration(c.info.duration)}\``);
   }
 
+  // ---------- /autoplay (on by default; stored per-player) ----------
+  if (cmd === "autoplay") {
+    const nowOff = !player.get("autoplay_off");
+    player.set("autoplay_off", nowOff);
+    return interaction.reply(nowOff
+      ? "📻 Autoplay **off** — when the queue ends, silence."
+      : "📻 Autoplay **on** — when the queue runs dry, I'll keep spinning related tracks.");
+  }
+
   // ---------- /pause /resume /stop ----------
   if (cmd === "pause") { await player.pause(); return interaction.reply("⏸️ Paused."); }
   if (cmd === "resume") { await player.resume(); return interaction.reply("▶️ Resumed."); }
