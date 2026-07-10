@@ -1,0 +1,41 @@
+# ============================================================
+# Lavalink 4.2.2 config. YouTube support comes from the
+# youtube-source plugin (built-in source was removed in v4).
+# Verified versions as of 2026-07-09.
+# ============================================================
+server:
+  port: 2333
+  address: 0.0.0.0
+
+lavalink:
+  plugins:
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.1"
+      repository: "https://maven.lavalink.dev/releases"
+  server:
+    password: "${LAVALINK_PASSWORD:youshallnotpass}"
+    sources:
+      youtube: false      # MUST stay false — plugin replaces the removed built-in
+      soundcloud: true
+      bandcamp: true
+      vimeo: true
+      http: true
+      local: false
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    opusEncodingQuality: 10
+    resamplingQuality: MEDIUM
+    playerUpdateInterval: 5
+
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    # If YouTube starts blocking, see the plugin README for OAuth /
+    # poToken options: https://github.com/lavalink-devs/youtube-source
+
+logging:
+  level:
+    root: INFO
+    lavalink: INFO

@@ -1,0 +1,16 @@
+{
+  "name": "crew-dj",
+  "version": "1.0.0",
+  "description": "Self-hosted Discord music bot with democratic queue: vote songs up/down, vote to skip, collab playlists. The 2018 vibes, resurrected.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.26.4",
+    "dotenv": "^16.4.5",
+    "lavalink-client": "^2.10.3"
+  }
+}

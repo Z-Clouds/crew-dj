@@ -1,0 +1,34 @@
+# ============================================================
+# CrewDJ — one command to sail: `docker compose up -d`
+# Two services: Lavalink (the audio engine) + the bot.
+# All secrets/config in .env — the single access panel.
+# ============================================================
+services:
+  lavalink:
+    image: ghcr.io/lavalink-devs/lavalink:4.2.2
+    container_name: crewdj-lavalink
+    restart: unless-stopped
+    environment:
+      - _JAVA_OPTIONS=-Xmx512m
+      - LAVALINK_PASSWORD=${LAVALINK_PASSWORD}
+    volumes:
+      - ./lavalink/application.yml:/opt/Lavalink/application.yml:ro
+    expose:
+      - "2333"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "--header", "Authorization: ${LAVALINK_PASSWORD}", "http://localhost:2333/version"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  bot:
+    build: .
+    container_name: crewdj-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - LAVALINK_HOST=lavalink   # container-to-container hostname
+      - LAVALINK_PORT=2333
+    depends_on:
+      lavalink:
+        condition: service_healthy
